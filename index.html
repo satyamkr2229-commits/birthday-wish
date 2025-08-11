@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Birthday Wish</title>
+  <style>
+    body{
+      margin:0; height:100vh; display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,#ffefba,#ffd1dc);
+      font-family: Arial, sans-serif;
+      overflow:hidden;
+      flex-direction: column;
+      text-align:center;
+    }
+    h1{ margin:10px 0; color:#bf2160; }
+    img{
+      max-width:90%;
+      border-radius:15px;
+      margin-top:15px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    }
+    p{
+      font-size:20px;
+      margin-top:15px;
+      color:#333;
+      padding:0 10px;
+    }
+    .confetti{
+      position:fixed; width:10px; height:14px; opacity:0;
+      animation: fall 2.5s linear forwards;
+    }
+    @keyframes fall{
+      to{ transform:translateY(110vh) rotate(720deg); opacity:1; }
+    }
+  </style>
+</head>
+<body onload="celebrate()">
+
+<h1>🎂 HAPPY BIRTHDAY BETU 🥰</h1>
+<img src="photo.jpg" alt="Birthday Photo">
+<p>💗 I LOVE U MERA BACCHU 💗<br>
+I LOVE U FOREVER AND EVER 🥰<br>
+U ARE MY EVERYTHING 🥰💗</p>
+
+<audio id="bgMusic" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f3d0a6dc1.mp3?filename=short-fanfare-6286.mp3"></audio>
+
+<script>
+  function celebrate(){
+    // play music
+    let music = document.getElementById('bgMusic');
+    music.currentTime = 0;
+    music.play().catch(()=>{});
+
+    // confetti
+    for(let i=0; i<50; i++){
+      let c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = (Math.random()*100) + 'vw';
+      c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      c.style.transform = `rotate(${Math.random()*360}deg)`;
+      c.style.animationDelay = (Math.random()*0.5)+'s';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
